@@ -33,6 +33,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.iotcentral_applications : (
+        can(regex("^[a-z\\d][a-z\\d-]{0,61}[a-z\\d]$", v.name))
+      )
+    ])
+    error_message = "[from validate.ApplicationName: must match ^[a-z\\d][a-z\\d-]{0,61}[a-z\\d]$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.iotcentral_applications : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -57,11 +65,59 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.iotcentral_applications : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.iotcentral_applications : (
+        can(regex("^[a-z\\d][a-z\\d-]{0,61}[a-z\\d]$", v.sub_domain))
+      )
+    ])
+    error_message = "[from validate.ApplicationSubdomain: must match ^[a-z\\d][a-z\\d-]{0,61}[a-z\\d]$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.iotcentral_applications : (
+        v.display_name == null || (can(regex("^.{1,200}$", v.display_name)))
+      )
+    ])
+    error_message = "[from validate.ApplicationDisplayName: must match ^.{1,200}$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.iotcentral_applications : (
+        v.identity == null || (contains(["SystemAssigned"], v.identity.type))
+      )
+    ])
+    error_message = "must be one of: SystemAssigned"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.iotcentral_applications : (
+        v.sku == null || (contains(["ST1", "ST2", "ST0"], v.sku))
+      )
+    ])
+    error_message = "must be one of: ST1, ST2, ST0"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.iotcentral_applications : (
+        v.template == null || (can(regex("^.{1,50}$", v.template)))
+      )
+    ])
+    error_message = "[from validate.ApplicationTemplateName: must match ^.{1,50}$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.iotcentral_applications : (
         v.tags == null || (length(v.tags) <= 50)
       )
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 11 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
