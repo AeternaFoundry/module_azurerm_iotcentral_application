@@ -52,6 +52,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.iotcentral_applications : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.iotcentral_applications : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -103,7 +111,7 @@ EOT
         v.identity == null || (contains(["SystemAssigned"], v.identity.type))
       )
     ])
-    error_message = "must be one of: SystemAssigned"
+    error_message = "must be one of: \"SystemAssigned\""
   }
   validation {
     condition = alltrue([
@@ -111,7 +119,7 @@ EOT
         v.sku == null || (contains(["ST1", "ST2", "ST0"], v.sku))
       )
     ])
-    error_message = "must be one of: ST1, ST2, ST0"
+    error_message = "must be one of: \"ST1\", \"ST2\", \"ST0\""
   }
   validation {
     condition = alltrue([
@@ -129,6 +137,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
