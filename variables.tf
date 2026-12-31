@@ -47,7 +47,7 @@ EOT
         can(regex("^[a-z\\d][a-z\\d-]{0,61}[a-z\\d]$", v.name))
       )
     ])
-    error_message = "[from validate.ApplicationName: must match ^[a-z\\d][a-z\\d-]{0,61}[a-z\\d]$]"
+    error_message = "may only contain lowercase alphanumeric characters and dashes, length between 2-63, and must start and end with an alphanumeric character"
   }
   validation {
     condition = alltrue([
@@ -95,7 +95,7 @@ EOT
         can(regex("^[a-z\\d][a-z\\d-]{0,61}[a-z\\d]$", v.sub_domain))
       )
     ])
-    error_message = "[from validate.ApplicationSubdomain: must match ^[a-z\\d][a-z\\d-]{0,61}[a-z\\d]$]"
+    error_message = "may only contain lowercase alphanumeric characters and dashes, length between 2-63, and must start and end with an alphanumeric character"
   }
   validation {
     condition = alltrue([
@@ -103,7 +103,7 @@ EOT
         v.display_name == null || (can(regex("^.{1,200}$", v.display_name)))
       )
     ])
-    error_message = "[from validate.ApplicationDisplayName: must match ^.{1,200}$]"
+    error_message = "length should between 1~200"
   }
   validation {
     condition = alltrue([
@@ -127,7 +127,7 @@ EOT
         v.template == null || (can(regex("^.{1,50}$", v.template)))
       )
     ])
-    error_message = "[from validate.ApplicationTemplateName: must match ^.{1,50}$]"
+    error_message = "length should between 1~50"
   }
   validation {
     condition = alltrue([
